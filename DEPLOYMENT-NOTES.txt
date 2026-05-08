@@ -1,0 +1,15 @@
+PHQ Complaint Dashboard Deployment
+
+Start shared hosting:
+1. Open this folder.
+2. Right-click host-dashboard.ps1 and run with PowerShell.
+3. Share the printed http://IP-ADDRESS:PORT/task-1/ link with users on the same network.
+
+Data:
+- The portal uses data/dashboard-data.js, generated from the provided CSV files.
+- Mobile numbers are masked in the portal.
+- The original raw CSV files are not published in this web folder, to avoid exposing personal contact details.
+
+If users outside the office network must open the dashboard:
+- Copy this whole folder to an approved web server, IIS site, or static hosting service.
+- The required files are index.html, app.js, styles.css, server.mjs, host-dashboard.ps1, and the data folder.

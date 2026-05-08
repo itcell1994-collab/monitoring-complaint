@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PHQ Complaint Monitoring Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PHQ</div>
+        <div>
+          <p class="eyebrow">Police Headquarters</p>
+          <h1>Complaint Monitoring Dashboard</h1>
+        </div>
+      </div>
+      <div class="source-note">
+        <span id="lastUpdated">Preparing dashboard data</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-band" aria-label="Dashboard filters">
+        <div class="filter-grid">
+          <label>
+            Search
+            <input id="searchInput" type="search" placeholder="Complaint no., name, IO, category">
+          </label>
+          <label>
+            Status
+            <select id="statusFilter"></select>
+          </label>
+          <label>
+            District
+            <select id="districtFilter"></select>
+          </label>
+          <label>
+            Reception Mode
+            <select id="modeFilter"></select>
+          </label>
+          <label>
+            From
+            <input id="fromDate" type="date">
+          </label>
+          <label>
+            To
+            <input id="toDate" type="date">
+          </label>
+        </div>
+        <div class="actions">
+          <button id="resetFilters" type="button">Reset</button>
+          <button id="exportCsv" type="button" class="primary">Export View</button>
+        </div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Complaint status summary">
+        <article class="metric">
+          <span>Total Complaints</span>
+          <strong id="totalComplaints">0</strong>
+          <small id="visibleComplaints">0 in current view</small>
+        </article>
+        <article class="metric accent-pending">
+          <span>Pending</span>
+          <strong id="pendingComplaints">0</strong>
+          <small id="pendingShare">0%</small>
+        </article>
+        <article class="metric accent-disposed">
+          <span>Disposed</span>
+          <strong id="disposedComplaints">0</strong>
+          <small id="disposedShare">0%</small>
+        </article>
+        <article class="metric accent-alert">
+          <span>Older Than 7 Days</span>
+          <strong id="agedPending">0</strong>
+          <small>Pending complaints</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="panel status-panel">
+          <div class="panel-heading">
+            <h2>Status Mix</h2>
+            <p>Live split for selected records</p>
+          </div>
+          <div class="status-wrap">
+            <div id="statusDonut" class="donut" role="img" aria-label="Status distribution"></div>
+            <div id="statusLegend" class="legend"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Daily Registration Trend</h2>
+            <p>Complaint registration dates in the source file</p>
+          </div>
+          <div id="trendChart" class="bar-chart compact"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>District Load</h2>
+            <p>Top districts by complaint count</p>
+          </div>
+          <div id="districtChart" class="rank-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Offices Requiring Attention</h2>
+            <p>Ranked by pending complaints</p>
+          </div>
+          <div id="officeChart" class="rank-list"></div>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-heading table-heading">
+          <div>
+            <h2>Complaint Register</h2>
+            <p>Numbers are masked where personal contact details appear</p>
+          </div>
+          <div class="table-tools">
+            <label>
+              Sort
+              <select id="sortBy">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="pendingAge">Pending age</option>
+                <option value="district">District</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Complaint</th>
+                <th>Date</th>
+                <th>District / PS</th>
+                <th>Status</th>
+                <th>Mode</th>
+                <th>Category</th>
+                <th>IO / Office</th>
+              </tr>
+            </thead>
+            <tbody id="complaintRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button id="prevPage" type="button">Previous</button>
+          <span id="pageInfo">Page 1</span>
+          <button id="nextPage" type="button">Next</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="data/dashboard-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
